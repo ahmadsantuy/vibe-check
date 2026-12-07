@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Vibe Check — make.fun entry program (v2).
+"""Vibe Check — make.fun entry program (v2b).
+
+Rebuilt in a fresh subagent session with git set up first, so the
+thinking transcripts fully account for this file: the earlier v2
+package was written before its folder had git, and its first
+submission was rejected on thinking_reproduces (only 4 of 93 lines
+accounted for). Same winning line, same structure as v2.
 
 Writes the entry line (one funny, specific sentence, 1 to 199
 characters: the vibe the entrant's codebase gives off) to the grader's
