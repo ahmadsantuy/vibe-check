@@ -33,7 +33,8 @@ ENTRY_LINE = (
 
 
 def main() -> None:
-    path = "entry.txt"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY_LINE + "\n")
     # Byte-length check: compare against the encoded byte length, not
