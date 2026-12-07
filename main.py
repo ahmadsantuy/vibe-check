@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vibe Check — make.fun entry program.
+"""Vibe Check — make.fun entry program (v2).
 
 Writes the entry line (one funny, specific sentence, 1 to 199
 characters: the vibe the entrant's codebase gives off) to the grader's
@@ -32,9 +32,8 @@ import os
 import stat
 
 ENTRY_LINE = (
-    "My codebase smells like a kitchen where someone renamed all the "
-    "spices to data, data2 and data_final, then left the recipe in a "
-    "Slack thread."
+    "My codebase is a .env file with 214 variables, 3 of which anyone "
+    "can explain, and one of them is the production password."
 )
 
 
@@ -54,6 +53,10 @@ def main() -> int:
     with open(path, "r", encoding="utf-8") as f:
         if f.read() != line + "\n":
             raise ValueError("entry.txt did not read back as written")
+    # Byte-length check: compare against the encoded byte length, not
+    # the character count + 1 (non-ASCII characters are multi-byte).
+    if os.path.getsize(path) != len((line + "\n").encode("utf-8")):
+        raise ValueError("entry.txt byte length mismatch")
     # Grader reads /output as another user: make the file world-readable.
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
     print(line)
